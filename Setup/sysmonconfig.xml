@@ -1,0 +1,50 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>sha256</HashAlgorithms>
+
+  <EventFiltering>
+
+    <!-- PROCESS CREATE (ID 1) -->
+    <ProcessCreate onmatch="exclude">
+      <Image condition="contains">Chrome</Image>
+      <Image condition="contains">Edge</Image>
+      <Image condition="contains">Firefox</Image>
+      <Image condition="end with">svchost.exe</Image>
+    </ProcessCreate>
+
+    <!-- NETWORK CONNECT (ID 3) -->
+    <NetworkConnect onmatch="exclude">
+      <Image condition="contains">Chrome</Image>
+      <Image condition="contains">Edge</Image>
+      <Image condition="contains">Firefox</Image>
+      <Image condition="end with">\svchost.exe</Image>
+    </NetworkConnect>
+
+    <!-- FILE TIMESTAMP CHANGE (ID 2) -->
+    <FileCreateTime onmatch="include" />
+
+    <!-- FILE CREATE (ID 11) -->
+    <FileCreate onmatch="exclude">
+      <Image condition="contains">\Temp\</Image>
+      <Image condition="end with">svchost.exe</Image>
+    </FileCreate>
+
+    <!-- REGISTRY EVENTS (Old unified block required for your schema) -->
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">Run</TargetObject>
+      <TargetObject condition="contains">RunOnce</TargetObject>
+      <TargetObject condition="contains">Services</TargetObject>
+    </RegistryEvent>
+
+    <!-- DLL LOAD (ID 7) -->
+    <ImageLoad onmatch="exclude">
+      <Image condition="contains">\Windows\System32\</Image>
+    </ImageLoad>
+
+    <!-- WMI EVENTS -->
+    <WmiEvent onmatch="include" />
+
+    <!-- NAMED PIPE EVENTS -->
+    <PipeEvent onmatch="include" />
+
+  </EventFiltering>
+</Sysmon>
